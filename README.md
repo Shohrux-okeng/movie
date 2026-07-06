@@ -37,3 +37,4 @@ npm run dev
 - `/login` — Kirish
 - `/register` — Ro'yxatdan o'tish
 # movie
+# movie
