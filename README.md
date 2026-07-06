@@ -38,3 +38,4 @@ npm run dev
 - `/register` — Ro'yxatdan o'tish
 # movie
 # movie
+# movie
