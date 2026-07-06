@@ -1,0 +1,642 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   KINOZAL — Design System
+   Dark/Light tema, katta header, mobile responsive
+   ============================================================ */
+
+/* ---------- DARK tema (standart) ---------- */
+:root {
+  --bg:        #0a0a1a;
+  --bg-soft:   #111127;
+  --bg-card:   #181535;
+  --line:      rgba(255,255,255,0.08);
+
+  --magenta:   #ff2e92;
+  --orange:    #ff8a3d;
+  --cyan:      #2ee6d6;
+  --gold:      #ffd23f;
+  --violet:    #8b5cf6;
+
+  --text:      #f5f3ff;
+  --text-dim:  #a6a0c9;
+  --text-faint:#6f6a92;
+
+  --grad-hero:    linear-gradient(115deg,#ff2e92,#ff8a3d,#ffd23f);
+  --grad-glow:    linear-gradient(135deg,#2ee6d6,#ff2e92,#8b5cf6);
+  --shadow-card:  0 0 0 1px rgba(255,255,255,0.06), 0 20px 60px -20px rgba(255,46,146,0.3);
+  --navbar-bg:    rgba(10,10,26,0.75);
+}
+
+/* ---------- LIGHT tema ---------- */
+[data-theme="light"] {
+  --bg:        #f4f3fb;
+  --bg-soft:   #ffffff;
+  --bg-card:   #ffffff;
+  --line:      rgba(20,18,43,0.1);
+
+  --text:      #14122b;
+  --text-dim:  #534f72;
+  --text-faint:#9390b0;
+
+  --shadow-card: 0 0 0 1px rgba(20,18,43,0.07), 0 12px 40px -12px rgba(255,46,146,0.18);
+  --navbar-bg:   rgba(244,243,251,0.85);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="dark"] body {
+  background: radial-gradient(circle at 15% 0%, #1b1640 0%, var(--bg) 50%) fixed;
+}
+
+::selection { background: var(--magenta); color: #fff; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--magenta), var(--cyan));
+  border-radius: 8px;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Typography helpers */
+.font-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; }
+
+.text-grad {
+  background-image: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   NAVBAR — katta, qulay, kengaytirilgan
+   ============================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: var(--navbar-bg);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s ease;
+}
+
+/* Nav link */
+.nav-link {
+  position: relative;
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.35rem 0;
+  transition: color 0.18s;
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--text); }
+.nav-link.active { color: var(--text); }
+.nav-link.active::after {
+  content:'';
+  position:absolute;
+  left:0; right:0; bottom:-4px;
+  height:3px;
+  border-radius:3px;
+  background: var(--grad-hero);
+}
+
+/* ============================================================
+   TUGMALAR
+   ============================================================ */
+.btn-primary {
+  background-image: var(--grad-hero);
+  color: #180f2a;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.72rem 1.6rem;
+  font-size: 0.95rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 8px 24px -8px rgba(255,138,61,0.5);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.btn-primary:hover  { transform: translateY(-2px) scale(1.02); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-ghost {
+  border: 1.5px solid var(--line);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.68rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: transparent;
+  transition: border-color 0.18s, background 0.18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--cyan); background: rgba(46,230,214,0.07); }
+
+/* ============================================================
+   FILM KARTOCHKASI — bilet uslubi
+   ============================================================ */
+.ticket-card {
+  position: relative;
+  border-radius: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.25s, box-shadow 0.25s;
+  cursor: pointer;
+}
+body {
+  overflow-x: hidden;
+}
+.ticket-card::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  padding:1.5px;
+  background: var(--grad-glow);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity:0;
+  transition: opacity 0.25s;
+  z-index:2;
+}
+.ticket-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); }
+.ticket-card:hover::before { opacity:1; }
+
+.poster-wrap {
+  position:relative;
+  aspect-ratio:2/3;
+  background: var(--bg-soft);
+  overflow:hidden;
+}
+.poster-wrap img {
+  width:100%; height:100%;
+  object-fit:cover;
+  transition: transform 0.4s ease, opacity 0.3s;
+  opacity:0;
+}
+.poster-wrap img.loaded { opacity:1; }
+.ticket-card:hover .poster-wrap img { transform: scale(1.06); }
+
+.ticket-perforation {
+  position:relative;
+  height:1px;
+  background: var(--line);
+  margin:0 14px;
+}
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content:'';
+  position:absolute;
+  top:-7px;
+  width:14px; height:14px;
+  border-radius:50%;
+  background: var(--bg);
+}
+.ticket-perforation::before { left:-21px; }
+.ticket-perforation::after  { right:-21px; }
+
+.ticket-stub {
+  padding: 0.6rem 0.85rem 0.8rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.4rem;
+}
+.rating-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:0.25rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.73rem;
+  font-weight:700;
+  color: var(--gold);
+}
+.year-pill {
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  color: var(--text-faint);
+}
+
+/* Sevimli tugmasi */
+.heart-btn { transition: transform 0.15s; }
+.heart-btn:hover { transform: scale(1.18); }
+.heart-btn.active svg { fill: var(--magenta); stroke: var(--magenta); }
+[data-theme="light"] .heart-btn svg { stroke: #14122b; }
+
+/* ============================================================
+   ZAMONAVIY QIDIRUV (Search 2.0)
+   ============================================================ */
+.search-bar-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-card);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 0.45rem 0.45rem 0.45rem 1.1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px -8px rgba(0,0,0,0.3);
+}
+.search-bar:focus-within {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(46,230,214,0.1), 0 4px 20px -8px rgba(0,0,0,0.3);
+}
+.search-bar .s-icon { color: var(--text-faint); flex-shrink: 0; }
+.search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 1rem;
+  padding: 0.6rem 0;
+  min-width: 0;
+}
+.search-bar input::placeholder { color: var(--text-faint); }
+.search-bar .s-clear {
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  color: var(--text-faint);
+  background: rgba(255,255,255,0.05);
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+[data-theme="light"] .search-bar .s-clear { background: rgba(0,0,0,0.05); }
+.search-bar .s-clear:hover { background: rgba(255,46,146,0.15); color: var(--magenta); }
+.search-bar .s-submit {
+  background-image: var(--grad-hero);
+  color: #180f2a;
+  font-weight: 700;
+  border-radius: 14px;
+  padding: 0.65rem 1.35rem;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+  white-space: nowrap;
+}
+.search-bar .s-submit:hover { transform: scale(1.03); }
+
+/* Dropdown qidiruv natijalari */
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -12px rgba(0,0,0,0.5);
+  z-index: 40;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.search-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.search-dropdown-item:last-child { border-bottom: none; }
+.search-dropdown-item:hover { background: rgba(255,255,255,0.04); }
+[data-theme="light"] .search-dropdown-item:hover { background: rgba(0,0,0,0.03); }
+.search-dropdown-item img {
+  width: 38px; height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: var(--bg-soft);
+}
+
+/* ============================================================
+   CHIP (janr tugmasi)
+   ============================================================ */
+.chip {
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.18s;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--cyan); color: var(--text); }
+.chip.active {
+  background-image: var(--grad-hero);
+  color: #180f2a;
+  border-color: transparent;
+}
+
+/* ============================================================
+   MARQUEE TAG (animatsiyali "LIVE" belgisi)
+   ============================================================ */
+.marquee-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0.38rem 0.85rem;
+  border: 1px solid rgba(255,210,63,0.35);
+  border-radius: 999px;
+  background: rgba(255,210,63,0.06);
+}
+.marquee-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px 2px var(--gold);
+  animation: blink 1.6s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* ============================================================
+   SKELETON (yuklash holati)
+   ============================================================ */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+  border-radius: 18px;
+}
+.skeleton::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  transform:translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  animation: shimmer 1.4s infinite;
+}
+[data-theme="light"] .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.05), transparent);
+}
+@keyframes shimmer { 100%{transform:translateX(100%)} }
+
+/* ============================================================
+   ATMOSFERA BLOB'LARI
+   ============================================================ */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+  animation: float-blob 14s ease-in-out infinite;
+}
+[data-theme="light"] .blob { opacity: 0.14; }
+@keyframes float-blob {
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%    { transform:translate(28px,-36px) scale(1.08); }
+}
+
+/* ============================================================
+   INPUT UMUMIY
+   ============================================================ */
+.input-glass {
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid var(--line);
+  color: var(--text);
+  border-radius: 12px;
+  transition: border-color 0.18s, background 0.18s;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+}
+[data-theme="light"] .input-glass { background: rgba(20,18,43,0.03); }
+.input-glass::placeholder { color: var(--text-faint); }
+.input-glass:focus { outline:none; border-color: var(--cyan); }
+
+/* ============================================================
+   EMPTY STATE / TOAST
+   ============================================================ */
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--magenta);
+  color: var(--text);
+  padding: 0.9rem 1.3rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  box-shadow: 0 20px 50px -10px rgba(0,0,0,0.4);
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  max-width: min(90vw, 380px);
+  pointer-events: none;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ============================================================
+   AUTH KARTA
+   ============================================================ */
+.auth-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-card);
+}
+
+/* ============================================================
+   TIL ALMASHTIRGICH (lang switcher)
+   ============================================================ */
+.lang-switch { position: relative; }
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  transition: border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.lang-btn:hover { border-color: var(--cyan); color: var(--text); }
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.35rem;
+  min-width: 120px;
+  box-shadow: 0 20px 50px -10px rgba(0,0,0,0.5);
+  z-index: 60;
+}
+.lang-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  padding: 0.5rem 0.7rem;
+  border-radius: 9px;
+  transition: background 0.12s, color 0.12s;
+}
+.lang-opt:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+[data-theme="light"] .lang-opt:hover { background: rgba(0,0,0,0.04); }
+.lang-opt.active { color: var(--gold); }
+
+/* ============================================================
+   TEMA TOGGLE (quyosh/oy)
+   ============================================================ */
+.theme-btn {
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  transition: border-color 0.15s, color 0.15s, transform 0.25s;
+  flex-shrink: 0;
+}
+.theme-btn:hover { border-color: var(--gold); color: var(--gold); transform: rotate(20deg); }
+
+/* ============================================================
+   FOOTER 2.0
+   ============================================================ */
+.footer-mark span {
+  display: inline-block;
+  width: 8px;
+  background: var(--magenta);
+  border-radius: 3px;
+}
+.footer-heading {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  padding: 0.3rem 0;
+  transition: color 0.15s, transform 0.15s;
+}
+.footer-link svg { color: var(--magenta); flex-shrink:0; }
+.footer-link:hover { color: var(--magenta); transform: translateX(3px); }
+
+.store-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.55rem 1rem;
+  width: fit-content;
+  color: var(--text);
+  transition: border-color 0.15s, background 0.15s;
+}
+.store-badge:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.03); }
+[data-theme="light"] .store-badge:hover { border-color: rgba(20,18,43,0.25); background: rgba(0,0,0,0.02); }
+
+.social-icon {
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--text);
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.social-icon:hover {
+  background-image: var(--grad-hero);
+  color: #180f2a;
+  border-color: transparent;
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   ANIMATSIYALAR
+   ============================================================ */
+@keyframes fade-up {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.fade-up { animation: fade-up 0.4s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .marquee-dot, .blob { animation: none; }
+  .skeleton::after { animation: none; }
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE YORDAMCHILAR
+   ============================================================ */
+@media (max-width: 640px) {
+  .auth-card { padding: 1.75rem 1.25rem; border-radius: 18px; }
+  .search-bar { border-radius: 16px; }
+  .search-bar .s-submit { padding: 0.6rem 1rem; font-size: 0.82rem; }
+}
